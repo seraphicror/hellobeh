@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>LOVE NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+        :root {
+          --Playfair: 'Playfair Display', serif;
+          --Quicksand: 'Quicksand', sans-serif;
+          --Roboto: 'Roboto', sans-serif;
+          /* Pink Love Palette */
+          --dark: #ffebeb; /* Very light pink background */
+          --exDark: #ffb6c1; /* Light Pink for accent backgrounds */
+          --primary-red: #ff1493; /* Deep Pink for main text/titles */
+          --secondary-red: #db7093; /* Pale Violet Red for emphasis */
+          --light-red: #ffc0cb; /* Pink highlights */
+          --shadow: rgba(219, 112, 147, 0.2); /* Pinkish shadow */
+      }
+      
+      * {
+          padding: 0;
+          margin: 0;
+          box-sizing: border-box;
+          font-family: var(--Quicksand);
+      }
+      
+      body {
+          line-height: 1.6;
+          color: var(--secondary-red); /* Darker pink text for readability */
+          background-color: var(--dark);
+      }
+      
+      img {
+          width: 100%;
+          display: block;
+          border-radius: 8px;
+          border: 2px solid var(--light-red); /* Added pink border to images */
+      }
+      
+      .container {
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 1.2rem;
+      }
+      
+      /* header */
+      header {
+          min-height: 100vh;
+          /* Replaced Batman header with romantic background */
+          background: linear-gradient(rgba(255, 192, 203, 0.7), rgba(255, 255, 255, 0.7)), 
+                      url(https://images.unsplash.com/photo-1518199266791-c399a9560528?q=80&w=1600&auto=format&fit=crop) center/cover no-repeat fixed;
+          display: flex;
+          flex-direction: column;
+          justify-content: stretch;
+      }
+      
+      .navbar {
+          background: rgba(255, 182, 193, 0.95); /* Pink navbar */
+          padding: 1.2rem;
+          box-shadow: 0 2px 5px var(--shadow);
+      }
+      
+      .navbar-brand {
+          color: var(--primary-red); /* Deep Pink text */
+          font-size: 2rem;
+          text-align: center;
+          text-decoration: none;
+          font-family: var(--Playfair);
+          letter-spacing: 1px;
+          font-weight: bold;
+      }
+      
+      .navbar-nav {
+          padding: 0.8rem 0 0.2rem 0;
+          text-align: center;
+      }
+      
+      .navbar-nav a {
+          text-transform: uppercase;
+          font-family: var(--Roboto);
+          letter-spacing: 1px;
+          font-weight: 500;
+          color: var(--primary-red); /* Deep Pink links */
+          text-decoration: none;
+          display: inline-block;
+          padding: 0.4rem 0.1rem;
+          letter-spacing: 3px;
+          transition: transform 0.3s ease, color 0.3s ease;
+      }
+      
+      .navbar-nav a:hover {
+          transform: translateY(-2px);
+          color: var(--secondary-red);
+      }
+      
+      .banner {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          color: var(--primary-red);
+      }
+      
+      .banner-title {
+          font-size: 3rem;
+          font-family: var(--Playfair);
+          line-height: 1.2;
+          color: var(--primary-red);
+          text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+      }
+      
+      .banner-title span {
+          font-family: var(--Playfair);
+          color: var(--secondary-red);
+      }
+      
+      .banner p {
+          padding: 1rem 0 2rem 0;
+          font-size: 1.2rem;
+          text-transform: capitalize;
+          font-family: var(--Roboto);
+          font-weight: 400;
+          word-spacing: 2px;
+          color: var(--secondary-red);
+      }
+      
+      .banner form {
+          background: #fff; /* White form for contrast */
+          border-radius: 2rem;
+          padding: 0.6rem 1rem;
+          display: flex;
+          justify-content: space-between;
+          border: 2px solid var(--light-red);
+      }
+      
+      .search-input {
+          font-family: var(--Roboto);
+          font-size: 1.1rem;
+          width: 100%;
+          outline: 0;
+          padding: 0.6rem 0;
+          border: none;
+          border-radius: 2rem;
+          transition: box-shadow 0.3s ease;
+          color: var(--primary-red);
+          background: #fff;
+      }
+      
+      .search-input::placeholder {
+          color: var(--secondary-red);
+          opacity: 0.7;
+      }
+      
+      .search-input:focus {
+          box-shadow: 0 0 5px var(--light-red);
+      }
+      
+      .search-btn {
+          width: 40px;
+          font-size: 1.1rem;
+          color: #ffffff;
+          border: none;
+          background: var(--primary-red); /* Pink button */
+          outline: 0;
+          cursor: pointer;
+          border-radius: 50%;
+          transition: transform 0.3s ease;
+          margin-left: 10px;
+      }
+      
+      .search-btn:hover {
+          transform: scale(1.1);
+          background-color: var(--secondary-red);
+      }
+      
+      /* section general padding */
+      .design, .blog, .about {
+          padding: 4.5rem 0;
+      }
+      
+      .title {
+          text-align: center;
+          padding: 1rem 0;
+      }
+      
+      .title h2 {
+          font-family: var(--Playfair);
+          font-size: 2.4rem;
+          color: var(--primary-red);
+      }
+      
+      .title p {
+          text-transform:lowercase;
+          font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+          padding: 0.6rem 0;
+          color: var(--secondary-red);
+      }
+      
+      .design-content {
+          margin: 2rem 0;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+      }
+      
+      .design-item {
+          margin: 0;
+          box-shadow: 0 2px 10px var(--shadow);
+          transition: transform 0.3s ease, opacity 0.3s ease;
+          background: #fff; /* White item background */
+          border-radius: 8px;
+          overflow: hidden;
+          border: 1px solid var(--light-red);
+      }
+      
+      /* Class used to completely hide non-matching items layout-wise */
+      .design-item.hide-item {
+          display: none;
+      }
+      
+      .design-item:hover {
+          transform: translateY(-5px);
+      }
+      
+      .design-img {
+          position: relative;
+          overflow: hidden;
+      }
+      
+      .design-img img {
+          transition: transform 0.5s ease;
+          border-radius: 8px 8px 0 0;
+          border: none; /* overrides general img border */
+      }
+      
+      .design-item:hover img {
+          transform: scale(1.1);
+      }
+      
+      /* Kept heart icon, removed background color */
+      .design-img span:first-of-type {
+          position: absolute;
+          z-index: 1;
+          top: 15px;
+          left: 15px;
+          color: var(--primary-red);
+          font-size: 1.5rem;
+          text-shadow: 0 0 3px #fff;
+      }
+      
+      .design-title {
+          padding: 1.5rem 1rem;
+          font-size: 1.1rem;
+          text-align: center;
+          margin: 0 auto;
+      }
+      
+      .design-title a {
+          color: var(--secondary-red);
+          text-decoration: none;
+          text-transform: capitalize;
+          font-family: var(--Playfair);
+          font-weight: 600;
+          display: block;
+          margin-bottom: 1rem;
+      }
+      
+      .design-title a:hover {
+          color: var(--primary-red);
+      }
+      
+      button.click-btn {
+          width: auto;
+          padding: 8px 20px;
+          color:#ffffff;
+          background-color: var(--primary-red); /* Pink button */
+          border: none;
+          border-radius: 20px;
+          cursor: pointer;
+          font-family: var(--Quicksand);
+          font-weight: bold;
+          transition: background-color 0.3s;
+      }
+      button.click-btn:hover{
+          background-color: var(--secondary-red);
+      }
+
+      /* No results message styling */
+      #no-results-msg {
+          text-align: center;
+          font-size: 1.3rem;
+          color: var(--secondary-red);
+          grid-column: 1 / -1;
+          display: none;
+          padding: 2rem;
+          font-weight: 500;
+      }
+
+      /* Example for Blog/About sections color updates if added later */
+      .blog {
+          background: white; 
+      }
+      
+      footer {
+          background: var(--exDark);
+          color: var(--primary-red);
+          text-align: center;
+          padding: 3rem 0;
+          border-top: 2px solid var(--light-red);
+      }
+      
+      .social-links {
+          display: flex;
+          justify-content: center;
+          margin-bottom: 1.4rem;
+      }
+      
+      .social-links a {
+          border: 2px solid var(--primary-red);
+          color: var(--primary-red);
+          display: block;
+          width: 45px;
+          height: 45px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 50%;
+          text-decoration: none;
+          margin: 0 0.5rem;
+          transition: all 0.3s ease;
+          background-color: #fff;
+      }
+      
+      .social-links a:hover {
+          background: var(--primary-red);
+          color: #fff;
+          transform: scale(1.1);
+      }
+      
+      .footer span {
+          margin-top: 1rem;
+          display: block;
+          font-family: var(--Playfair);
+          letter-spacing: 2px;
+          color: var(--secondary-red);
+      }
+      
+      /* Media Queries */
+      @media screen and (min-width: 540px) {
+          .banner-title { font-size: 4rem; }
+          .banner form { width: 80%; margin: 1.4rem auto 0 auto; }
+      }
+      
+      @media screen and (min-width: 768px) {
+          .navbar .container {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+          }
+          .navbar-nav { padding: 0; }
+          .navbar-nav a { padding: 0 1.2rem; }
+          .design-content { grid-template-columns: repeat(3, 1fr); }
+      }
+      
+      @media screen and (min-width: 1200px) {
+          .design-content { grid-template-columns: repeat(4, 1fr); }
+      }
+        
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <nav class = "navbar">
+        <div class = "container">
+          <a href = "index.html" class = "navbar-brand">Heart Heartseuuuu💕</a>
+        </div>
+      </nav>
+      <div class = "banner">
+        <div class = "container">
+          <h1 class = "banner-title">
+            <span></span> I LOVE YOUUU SO MUCH BABY
+          </h1>
+          <p>DI TOH SOBRANG MAANGAS PERO PWEDE NA TOH</p>
+          <form id="search-form">
+            <input type = "text" id="search-box" class = "search-input" placeholder="Try mo magsearch ng nasa baba kung nagana toh thanks pu<3">
+            <button type = "submit" class = "search-btn">
+              <i class = "fas fa-search"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+    <section class = "design" id = "design">
+      <div class = "container">
+        <div class = "title">
+          <h2>SIMPLE THINGS THAT CAN MAKE YOU KILIG KILIG A LITTLE BIT</h2>
+          <p>I js want you to appreciate it po bebe ilyyysmm have fun!!!<3</p>
+        </div>
+        <div class = "design-content" id="items-grid">
+          
+        <div class="design-item">
+            <div class="design-img">
+                <img src="1.jpg" alt="Beautiful bouquet of pink roses">
+                <span><i class="fas fa-heart"></i></span>
+            </div>
+            <div class="design-title">
+                <div><a href="index1.html">Letter</a></div>
+                <button class="click-btn" onclick="window.location.href='index1.html'">Click</button>
+            </div>
+        </div>
+          
+         <div class="design-item">
+            <div class="design-img">
+                <img src="2.jpg" alt="Beautiful bouquet of pink roses">
+                <span><i class="fas fa-heart"></i></span>
+            </div>
+            <div class="design-title">
+                <div><a href="index2.html">Love</a></div>
+                <button class="click-btn" onclick="window.location.href='index2.html'">Click</button>
+            </div>
+        </div>
+          
+          <div class="design-item">
+            <div class="design-img">
+                <img src="4.jpg" alt="Beautiful bouquet of pink roses">
+                <span><i class="fas fa-heart"></i></span>
+            </div>
+            <div class="design-title">
+                <div><a href="index3.html">My Heart</a></div>
+                <button class="click-btn" onclick="window.location.href='index3.html'">Click</button>
+            </div>
+        </div>
+          
+         <div class="design-item">
+            <div class="design-img">
+                <img src="5.jpg" alt="Beautiful bouquet of pink roses">
+                <span><i class="fas fa-heart"></i></span>
+            </div>
+            <div class="design-title">
+                <div><a href="index4.html">I Miss You</a></div>
+                <button class="click-btn" onclick="window.location.href='index4.html'">Click</button>
+            </div>
+        </div>
+          </div>
+      </div>
+    </section>
+
+    <footer>
+        <div class="container footer">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <span>Mahhhhh Loveeeeeeee</span>
+            <p>&copy; 2026 Gorjass Jhonna Reinne.</p>
+        </div>
+    </footer>
+
+    <script>
+      const searchForm = document.getElementById('search-form');
+      const searchBox = document.getElementById('search-box');
+      const designItems = document.querySelectorAll('.design-item');
+      const noResultsMsg = document.getElementById('no-results-msg');
+
+      function performSearch(event) {
+        if(event) event.preventDefault(); // Stops page reloading on submit
+        
+        const filterText = searchBox.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        designItems.forEach(item => {
+          // Grabs the anchor text inside the card title
+          const titleText = item.querySelector('.design-title a').innerText.toLowerCase();
+          
+          if (titleText.includes(filterText)) {
+            item.classList.remove('hide-item');
+            visibleCount++;
+          } else {
+            item.classList.add('hide-item');
+          }
+        });
+
+        // Displays notice if absolutely nothing matches
+        if (visibleCount === 0) {
+          noResultsMsg.style.display = 'block';
+        } else {
+          noResultsMsg.style.display = 'none';
+        }
+
+        // Smoothly jump down to the design section results if searching from desktop header
+        if (filterText !== "") {
+          document.getElementById('design').scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      // Fires search on Form submit (Enter key / Clicking search magnifying glass)
+      searchForm.addEventListener('submit', performSearch);
+
+      // Realtime search experience: updates instantly as the user types or clears text!
+      searchBox.addEventListener('input', performSearch);
+    </script>
+
+  </body>
+</html>

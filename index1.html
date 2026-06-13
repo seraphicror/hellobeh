@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        /* Swapped out dark blue gradient for a beautiful Valentine pink & soft rose theme */
+        background: linear-gradient(135deg, #ffebeb 0%, #ffc0cb 50%, #ffb6c1 100%);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Cormorant Garamond', serif;
+      }
+
+      /* Floating particles background */
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        /* Tuned to glow perfectly against the new background */
+        background: radial-gradient(circle, rgba(255,20,147,0.6) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% {
+          transform: translateY(-100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Adjusted layout spacing for longer paper growth */
+      .envelope-wrapper {
+        position: relative;
+        z-index: 1;
+        perspective: 1000px;
+        margin-top: 100px; 
+        margin-bottom: 40px;
+        height: 220px; 
+      }
+
+      #envelope {
+        position: relative;
+        width: 320px;
+        height: 220px;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        /* Swapped dark red envelope out for gorgeous vibrant pinks */
+        background: linear-gradient(145deg, #ff4d8d 0%, #d81b60 100%);
+        box-shadow: 
+          0 20px 60px rgba(219, 112, 147, 0.4),
+          0 0 40px rgba(255, 77, 141, 0.3),
+          inset 0 -5px 20px rgba(0,0,0,0.15);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden; /* Cleanly cuts off the bottom of the long paper while sealed */
+      }
+
+      #envelope.open {
+        overflow: visible; 
+      }
+
+      #envelope:hover {
+        transform: translateY(-5px);
+        box-shadow: 
+          0 30px 80px rgba(219, 112, 147, 0.5),
+          0 0 60px rgba(255, 77, 141, 0.5),
+          inset 0 -5px 20px rgba(0,0,0,0.15);
+      }
+
+      /* Wax seal */
+      .seal {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b 60%, #8b6914);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        box-shadow: 
+          0 4px 15px rgba(0,0,0,0.3),
+          inset 0 2px 10px rgba(255,255,255,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        transition: all 0.4s ease;
+      }
+
+      .seal::after {
+        content: '♥';
+        color: #d81b60; /* Pink matched seal internal heart color */
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      }
+
+      .seal::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.6; }
+        50% { transform: scale(1.2); opacity: 0; }
+      }
+
+      .open .seal {
+        transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        opacity: 0;
+      }
+
+      .front {
+        position: absolute;
+        width: 0;
+        height: 0;
+        z-index: 3;
+      }
+
+      .flap {
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-bottom: 100px solid transparent;
+        border-top: 120px solid;
+        border-top-color: #ff4d8d; /* Pink Flap color base */
+        transform-origin: top;
+        pointer-events: none;
+        filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+      }
+
+      .flap::after {
+        content: '';
+        position: absolute;
+        top: -120px;
+        left: -160px;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 120px solid #d81b60; /* Darker Pink top layer flap accent */
+      }
+
+      .pocket {
+        border-left: 160px solid #ff8da1; /* Romantic soft pink sides */
+        border-right: 160px solid #ff8da1;
+        border-bottom: 110px solid #ff6584; /* Deep coral pink fold line */
+        border-top: 110px solid transparent;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        filter: brightness(0.95);
+      }
+
+      /* Expanded letter size and updated positioning */
+      .letter {
+        position: absolute;
+        background: linear-gradient(180deg, #fffef9 0%, #fefcf0 100%);
+        width: 92%;
+        margin: 0 auto;
+        left: 0;
+        right: 0;
+        height: 380px; /* Made longer so you have plenty of room */
+        top: 5%;
+        border-radius: 8px;
+        box-shadow: 
+          0 10px 40px rgba(219, 112, 147, 0.15),
+          inset 0 0 30px rgba(0,0,0,0.02);
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 30px 25px;
+        z-index: 1;
+        transform: translateY(140px); /* Tucked safely down inside the base when closed */
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.6s;
+      }
+
+      .letter::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+          repeating-linear-gradient(
+            transparent,
+            transparent 27px,
+            rgba(255,182,193,0.3) 28px /* Light pink writing notebook guidelines */
+          );
+        pointer-events: none;
+      }
+
+      .letter-content {
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease 0s;
+      }
+
+      .open .letter-content {
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.6s ease 0.6s; 
+      }
+
+      .greeting {
+        font-size: 1.1rem;
+        color: #900c3f; /* Deep, intense matching berry-red text */
+        margin-bottom: 15px;
+        font-style: italic;
+        font-weight: bold;
+      }
+
+      .message {
+        font-size: 1.4rem;
+        color: #4a2834; /* Dark purple/berry tone text readable against offwhite */
+        line-height: 1.8;
+      }
+
+      .message .line {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+
+      .open .message .line {
+        animation: typeIn 0.5s ease forwards;
+      }
+
+      .open .message .line:nth-child(1) { animation-delay: 1s; }
+      .open .message .line:nth-child(2) { animation-delay: 1.4s; }
+      .open .message .line:nth-child(3) { animation-delay: 1.8s; }
+
+      @keyframes typeIn {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .signature {
+        margin-top: 30px;
+        font-size: 1.2rem;
+        color: #ff4d8d;
+        text-align: right;
+        opacity: 0;
+      }
+
+      .open .signature {
+        animation: fadeIn 0.5s ease 2.2s forwards;
+      }
+
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+
+      .open .flap {
+        transform: rotateX(180deg);
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.6s;
+        z-index: 1;
+      }
+
+      .close .flap {
+        transform: rotateX(0deg);
+        transition: transform 0.6s 0.5s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.8s;
+        z-index: 5;
+      }
+
+      /* Slide animation distances modified for long letter element */
+      .close .letter {
+        transform: translateY(140px);
+        z-index: 1;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.6s;
+      }
+
+      .open .letter {
+        transform: translateY(-230px); /* Pulls up significantly higher to show full paper */
+        transition: transform 0.8s 0.4s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.5s;
+        z-index: 2;
+      }
+
+      /* Hearts */
+      .hearts {
+        position: absolute;
+        top: 110px;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: 0;
+        opacity: 0;
+        filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.5));
+      }
+
+      .heart:before,
+      .heart:after {
+        position: absolute;
+        content: "";
+        left: 25px;
+        top: 0;
+        width: 25px;
+        height: 40px;
+        background: linear-gradient(145deg, #ff8da1, #ff4d8d); /* Pink heart explosions */
+        border-radius: 25px 25px 0 0;
+        transform: rotate(-45deg);
+        transform-origin: 0 100%;
+      }
+
+      .heart:after {
+        left: 0;
+        transform: rotate(45deg);
+        transform-origin: 100% 100%;
+      }
+
+      .close .heart {
+        opacity: 0;
+        animation: none !important;
+      }
+
+      .open .heart.a1 {
+        left: 15%;
+        transform: scale(0.5);
+        animation: floatHeart 4s ease-out forwards, sway 1s ease-in-out infinite alternate;
+        animation-delay: 0.8s;
+      }
+
+      .open .heart.a2 {
+        left: 45%;
+        transform: scale(0.8);
+        animation: floatHeart 5s ease-out forwards, sway 1.5s ease-in-out infinite alternate;
+        animation-delay: 1s;
+      }
+
+      .open .heart.a3 {
+        left: 75%;
+        transform: scale(0.6);
+        animation: floatHeart 4.5s ease-out forwards, sway 1.2s ease-in-out infinite alternate;
+        animation-delay: 1s;
+      }
+
+      @keyframes floatHeart {
+        0% {
+          top: 0;
+          opacity: 0;
+        }
+        10% { opacity: 1; }
+        80% { opacity: 1; }
+        100% {
+          top: -500px;
+          opacity: 0;
+        }
+      }
+
+      @keyframes sway {
+        from { margin-left: -20px; }
+        to { margin-left: 20px; }
+      }
+
+      /* Buttons */
+      .controls {
+        display: flex;
+        gap: 15px;
+        z-index: 10;
+      }
+
+      .controls button {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: bold;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding: 14px 35px;
+        border: 2px solid rgba(216, 27, 96, 0.3);
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.4); /* Frosted semi-translucent buttons over pink */
+        color: #d81b60;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .controls button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: left 0.5s ease;
+      }
+
+      .controls button:hover::before {
+        left: 100%;
+      }
+
+      .controls button:hover {
+        background: #d81b60;
+        color: #fff;
+        border-color: #d81b60;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(219, 112, 147, 0.4);
+      }
+
+      /* Title */
+      .title {
+        color: #db7093;
+        font-size: 1.1rem;
+        font-weight: bold;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        z-index: 1;
+        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="title">A Letter For You</div>
+    
+    <div class="envelope-wrapper">
+      <div id="envelope" class="close">
+        <div class="seal"></div>
+        <div class="front flap"></div>
+        <div class="front pocket"></div>
+        <div class="letter">
+          <div class="letter-content">
+            <div class="greeting">To My Handsome Cutiepie:</div>
+            <div class="message">
+              <div class="line">Hello Bebe, i js wanted to say I Love you</div>
+              <div class="line">sauurr much</div>
+              <div class="line">and im so lucky to have you mwamwa&lt;3</div>
+            </div>
+          </div>
+        </div>
+        <div class="hearts">
+          <div class="heart a1"></div>
+          <div class="heart a2"></div>
+          <div class="heart a3"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <button id="open">Open Letter</button>
+      <button id="home">Home</button>
+      <button id="reset">Seal Again</button>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const envelope = document.getElementById('envelope');
+        const btnOpen = document.getElementById('open');
+        const btnReset = document.getElementById('reset');
+        const btnHome = document.getElementById('home'); 
+        const particlesContainer = document.getElementById('particles');
+
+        // Create floating particles
+        for (let i = 0; i < 50; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+          particle.style.animationDelay = (Math.random() * 10) + 's';
+          particle.style.width = (Math.random() * 4 + 2) + 'px';
+          particle.style.height = particle.style.width;
+          particlesContainer.appendChild(particle);
+        }
+
+        function openEnvelope() {
+          envelope.classList.add('open');
+          envelope.classList.remove('close');
+        }
+
+        function closeEnvelope() {
+          envelope.classList.add('close');
+          envelope.classList.remove('open');
+        }
+
+        // Click event to redirect to index.html
+        btnHome.addEventListener('click', function() {
+          window.location.href = 'index.html'; 
+        });
+
+        envelope.addEventListener('click', openEnvelope);
+        btnOpen.addEventListener('click', openEnvelope);
+        btnReset.addEventListener('click', closeEnvelope);
+      });
+    </script>
+  </body>
+</html>

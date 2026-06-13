@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Fancy pink gradient background */
+            background: radial-gradient(circle, #fff0f5 0%, #ffccd5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fancy Valentine background decorative elements */
+        body::before, body::after {
+            content: "💖";
+            position: absolute;
+            font-size: 50px;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        body::before {
+            top: 15%;
+            left: 10%;
+            transform: rotate(-15deg);
+        }
+        body::after {
+            bottom: 15%;
+            right: 10%;
+            transform: rotate(20deg);
+        }
+
+        /* The Initial Click Button Container */
+        .click-container {
+            text-align: center;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        /* Pulsing Click Me Button */
+        .click-btn {
+            background: linear-gradient(135deg, #ff3366 0%, #ff0044 100%);
+            color: white;
+            border: none;
+            padding: 22px 45px;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.5);
+            animation: pulse 1.5s infinite ease-in-out;
+            transition: transform 0.2s ease, opacity 0.5s ease, box-shadow 0.3s ease;
+        }
+
+        .click-btn:hover {
+            background: linear-gradient(135deg, #e62254 0%, #cc0033 100%);
+            box-shadow: 0 15px 35px rgba(255, 51, 102, 0.7);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hidden Video Container - Pops out on click */
+        .video-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            width: 90%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 20px; /* Sweeter, rounder borders */
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(230, 34, 84, 0.35); /* Warm pinkish-red glow shadow */
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            border: 4px solid #fff; /* Fancy portrait border frame */
+        }
+
+        /* When active, scale it up smoothly to full size */
+        .video-container.show {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Back Home Button shown below the video */
+        .back-btn {
+            position: absolute;
+            bottom: 25px;
+            z-index: 101;
+            display: none;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%);
+            color: #b3002d;
+            padding: 12px 28px;
+            font-weight: bold;
+            border-radius: 25px;
+            font-size: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 1px solid #ffccd5;
+        }
+
+        .back-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="click-container" id="clickScreen">
+        <button class="click-btn" onclick="playVideoSurprise()">Click Me ❤️</button>
+    </div>
+
+    <div class="video-container" id="videoBox">
+        <video id="myVideo" controls>
+            <source src="vid.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <a href="index.html" class="back-btn" id="homeBtn"> Home ❤️</a>
+
+    <script>
+        function playVideoSurprise() {
+            const clickScreen = document.getElementById('clickScreen');
+            const videoBox = document.getElementById('videoBox');
+            const myVideo = document.getElementById('myVideo');
+            const homeBtn = document.getElementById('homeBtn');
+
+            // 1. Hide the click button smoothly
+            clickScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                clickScreen.style.display = 'none';
+                
+                // 2. Show and reveal the video container box
+                videoBox.style.display = 'block';
+                
+                // Small delay to let CSS register the display switch for transition animation
+                setTimeout(() => {
+                    videoBox.classList.add('show');
+                    
+                    // 3. Play the video file directly with sound enabled!
+                    myVideo.muted = false; 
+                    myVideo.play().catch(error => {
+                        console.log("Autoplay caught by browser policy, waiting for interaction:", error);
+                    });
+
+                    // Show the home button right after the popout finishes scaling up
+                    setTimeout(() => {
+                        homeBtn.style.display = 'inline-block';
+                    }, 600);
+
+                }, 50);
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>

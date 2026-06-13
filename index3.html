@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffe6e6;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Container for the main content */
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* The Big Beating Heart */
+        .big-heart {
+            font-size: 150px;
+            color: #ff3366;
+            display: inline-block;
+            cursor: pointer;
+            animation: beat 1.2s infinite ease-in-out;
+            filter: drop-shadow(0 10px 15px rgba(255, 51, 102, 0.3));
+        }
+
+        /* Heart Beating Animation */
+        @keyframes beat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Sweet Text below the heart */
+        .message {
+            font-size: 24px;
+            color: #b3002d;
+            font-weight: bold;
+            opacity: 0.9;
+        }
+
+        /* Home Button Styling */
+        .home-btn {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #ff3366;
+            color: white;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            margin-top: 10px;
+        }
+
+        /* Hover effects for the button */
+        .home-btn:hover {
+            background-color: #e62254;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+        }
+
+        .home-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Falling Heart Containers */
+        .heart-particle {
+            position: absolute;
+            top: -60px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        /* Wrapper for the SVG element to manage dimensions cleanly */
+        .heart-svg-wrapper {
+            width: 60px;
+            height: 60px;
+            display: block;
+        }
+
+        /* Falling Animation */
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="big-heart">❤️</div>
+        <div class="message">My heart falls for you, again and again...</div>
+        <a href="index.html" class="home-btn">Home</a>
+    </div>
+
+    <script>
+        // --- YOUR IMAGE SETTING ---
+        const YOUR_IMAGE_URL = "7.jpg"; 
+
+        let heartCount = 0;
+
+        function createFallingHeart() {
+            heartCount++;
+            const heartId = `heart-clip-${heartCount}`;
+
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+
+            heart.innerHTML = `
+                <div class="heart-svg-wrapper">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <defs>
+                            <clipPath id="${heartId}">
+                                <path d="M50,30 C50,15 30,10 20,20 C10,30 10,50 20,60 L50,90 L80,60 C90,50 90,30 80,20 C70,10 50,15 50,30 Z" />
+                            </clipPath>
+                        </defs>
+                        <path d="M50,30 C50,15 30,10 20,20 C10,30 10,50 20,60 L50,90 L80,60 C90,50 90,30 80,20 C70,10 50,15 50,30 Z" fill="#ff4d6d" />
+                        <image href="${YOUR_IMAGE_URL}" x="5" y="10" width="90" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#${heartId})" />
+                    </svg>
+                </div>
+            `;
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            const sizeScale = Math.random() * 0.4 + 0.8; 
+            heart.style.transform = `scale(${sizeScale})`;
+
+            const duration = Math.random() * 3 + 4; 
+            heart.style.animationDuration = duration + 's';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createFallingHeart, 300);
+    </script>
+
+</body>
+</html>

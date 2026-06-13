@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Question For You... 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            background: linear-gradient(135deg, #ffebeb 0%, #ffc0cb 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        /* Floating Background Decorations */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 20, 147, 0.15);
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Main Question Card */
+        .card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(219, 112, 147, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            border: 2px solid #ffb6c1;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gif-container {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: #ff1493;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 90px;
+            width: 100%;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        button, .home-btn {
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 5px 15px rgba(219, 112, 147, 0.2);
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background-color: #ff1493;
+            color: white;
+            z-index: 11;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #noBtn {
+            background-color: #f5f5f5;
+            color: #666;
+            z-index: 12;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+        
+        #noBtn:active {
+            background-color: #ffe6e6;
+        }
+
+        /* Home Button placed below Yes and No */
+        .home-btn {
+            background: white;
+            color: #ff1493;
+            border: 2px solid #ffb6c1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+            margin-top: 0.5rem;
+            padding: 10px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background-color: #ffebeb;
+            transform: translateY(-2px);
+        }
+
+        /* Love Pop-up Overlay (Modal) */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 182, 193, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 3px dashed #ff1493;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transform: scale(0.7);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-overlay.show .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-content h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff1493;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .popup-content p {
+            font-size: 1.1rem;
+            color: #db7093;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .close-popup-btn {
+            background: #ff1493;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div class="gif-container">💖</div>
+        <h1>LOVE MO ATOH?</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes! 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <a href="index.html" class="home-btn">
+            <span>🏠</span> Go Home
+        </a>
+    </div>
+
+    <div class="popup-overlay" id="lovePopup">
+        <div class="popup-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">YEYYYYY🥰🎉</div>
+            <h2>I WUVVVVVV YOUUU MOREEE</h2>
+            <p>Pag di mo atoh love bibigti ako bebe .❤️ </p>
+            <button class="close-popup-btn" id="closePopupBtn">Close ✨</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const lovePopup = document.getElementById('lovePopup');
+        const closePopupBtn = document.getElementById('closePopupBtn');
+
+        const phrases = [
+            "Sure ka?🥺",
+            "Di mona atoh love?💔",
+            "Haysss😏",
+            "Dun tayo sa totoo beh 👀",
+            "Sa trueness tayo beh🙅‍♀️",
+            "PUTANGINA MAG YES NGANEH😤"
+        ];
+
+        let phraseIndex = 0;
+        let scaleCounter = 1;
+
+        // Click handler for the No button
+        function handleNoClick(e) {
+            if(e) e.preventDefault(); 
+
+            // Update text inside the static button
+            noBtn.innerText = phrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+
+            // Grow the Yes button progressively larger on every tap
+            scaleCounter += 0.2;
+            yesBtn.style.transform = `scale(${scaleCounter})`;
+        }
+
+        noBtn.addEventListener('click', handleNoClick);
+        noBtn.addEventListener('touchstart', handleNoClick);
+
+        // Yes Button click behavior
+        yesBtn.addEventListener('click', () => {
+            lovePopup.classList.add('show');
+        });
+
+        // Close Pop-up behavior
+        closePopupBtn.addEventListener('click', () => {
+            lovePopup.classList.remove('show');
+        });
+
+        // Background Atmosphere Hearts
+        function createBackgroundHearts() {
+            const count = window.innerWidth < 500 ? 12 : 20;
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerText = '🌸';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+        createBackgroundHearts();
+    </script>
+</body>
+</html>
